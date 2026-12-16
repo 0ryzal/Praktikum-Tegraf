@@ -1,0 +1,147 @@
+:root {
+  --ink: #132f37;
+  --muted: #496169;
+  --green: #006455;
+  --rust: #a04110;
+  --paper: #f6f7f3;
+  --light: #faf9ed;
+  --dark: #bed6c9;
+  --line: #d7dfdc;
+  --border: #70827e;
+  --radius: 10px;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, fieldset, input, legend { margin: 0; padding: 0 }
+[hidden], .symbols { display: none !important }
+.wrap { width: min(1080px, 100% - 48px); margin: auto }
+button, select, input, summary, label { cursor: pointer; font: inherit; color: inherit }
+button, select {
+  font-size: 14px; font-weight: 600; height: 42px; padding: 0 14px;
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+}
+button, .brand, .bar, .selection, .options, .options label, .progress, .buttons,
+.legend, .legend span, #valid {
+  display: flex; align-items: center; gap: 8px;
+}
+button { justify-content: center }
+button:enabled:hover, select:hover { background: var(--paper); border-color: var(--green) }
+button:disabled { cursor: default; opacity: .4 }
+button svg, #valid svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+:focus-visible, .modes input:focus-visible + span {
+  outline: 3px solid #124fc0; outline-offset: 2px; box-shadow: 0 0 0 2px white;
+}
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar { height: 72px; gap: 12px }
+.brand { font-weight: 750; letter-spacing: -.025em; font-size: 21px }
+.brand svg { width: 38px; height: 38px; padding: 5px; border-radius: var(--radius); background: var(--ink); color: white }
+.course { margin-left: 8px; padding-left: 20px; border-left: 1px solid var(--line); font-size: 14px; color: var(--muted) }
+#help { margin-left: auto; border-color: transparent }
+#download, #play, dialog button { color: white; background: var(--green); border-color: var(--green) }
+#download:hover, #play:hover, dialog button:hover { background: var(--ink) }
+main.wrap {
+  display: grid; grid-template-columns: 1.28fr 1fr;
+  grid-template-areas: "board intro" "board controls" "list list";
+  grid-template-rows: auto 1fr auto;
+  gap: 24px 40px; padding: 32px 0 48px;
+}
+.intro { grid-area: intro }
+h1 { font: bold 46px/1.1 Georgia, serif; letter-spacing: -.03em }
+em { color: var(--green) }
+p { color: var(--muted) }
+.intro p { margin-top: 8px }
+.visual { grid-area: board; align-self: start; min-width: 0 }
+.frame {
+  display: grid; grid-template-columns: 24px 1fr; grid-template-rows: auto 24px;
+  background: var(--ink); padding: 12px 12px 0 0; border-radius: 18px; color: white;
+}
+#ranks, #files { display: grid; place-items: center; font-size: 13px; font-weight: 600 }
+#ranks { grid-template-rows: repeat(8,1fr) }
+#files { grid-column: 2; grid-template-columns: repeat(8,1fr) }
+.board { position: relative; aspect-ratio: 1; min-width: 0; border-radius: 6px; overflow: hidden }
+#squares, #route { width: 100%; height: 100%; position: absolute; inset: 0 }
+#squares { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr) }
+#squares button { height: auto; min-width: 0; padding: 0; border: none; border-radius: 0; background: var(--light) }
+#squares .dark { background: var(--dark) }
+#squares button:hover, #squares button:focus-visible { outline: 4px solid var(--rust); outline-offset: -4px; box-shadow: none }
+#route { pointer-events: none; color: white }
+.track, .closing { fill: none; stroke: var(--green); stroke-width: 4; stroke-linejoin: round }
+.closing { stroke: var(--rust); stroke-width: 6; stroke-dasharray: 10 8 }
+.dot { fill: var(--green); stroke: white; stroke-width: 2.5 }
+.origin { fill: var(--rust) }
+.horse { fill: var(--ink); stroke: white; stroke-width: 3 }
+#route text { font: 700 26px system-ui, sans-serif; fill: white; text-anchor: middle }
+.legend { gap: 16px; margin-top: 12px; font-size: 14px; color: var(--muted) }
+.legend span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink) }
+.legend .start::before { background: var(--rust) }
+#closure::before { width: 20px; height: 0; border-top: 3px dashed var(--rust); border-radius: 0 }
+#valid { margin-left: auto; color: var(--green); font-weight: 600; gap: 4px }
+.controls { grid-area: controls; min-width: 0 }
+fieldset { min-width: 0; border: 0 }
+legend, .selection label, .progress label, summary { font-weight: 650 }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0 }
+.modes input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.modes span {
+  display: block; text-align: center; padding: 10px 0; font-size: 15px; font-weight: 600;
+  border-radius: var(--radius); background: white; border: 1px solid var(--border);
+}
+.modes input:checked + span { background: var(--ink); color: white; border-color: var(--ink) }
+#description, #status, details p { font-size: 14px }
+.selection { margin: 20px 0 16px }
+.selection label { margin-right: auto }
+#start { width: 100px }
+.options { gap: 24px; font-size: 14px }
+.options input { width: 18px; height: 18px }
+.player { margin-top: 24px; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 18px }
+.progress { justify-content: space-between }
+#move, #count { color: var(--green); font-weight: 700 }
+#step { width: 100%; display: block; margin: 8px 0 12px; height: 28px }
+#play { flex: 1 }
+#prev svg { transform: rotate(180deg) }
+#prev, #forward, #reset { padding: 0; width: 42px }
+#speed { padding: 0 8px }
+#status { margin-top: 12px }
+details { grid-area: list; border-top: 1px solid var(--line); padding-top: 16px }
+#endpoints { float: right; font-weight: 500; font-size: 14px; color: var(--muted) }
+details p { margin: 12px 0 }
+#list { display: grid; grid-template-columns: repeat(8,1fr); gap: 8px }
+#list small { color: var(--muted); font-weight: 400 }
+#list [aria-current=true] { background: var(--ink); color: white }
+#list [aria-current=true] small { color: white }
+dialog { width: min(500px, 100% - 32px); border: 0; padding: 24px; border-radius: 18px; color: inherit }
+dialog::backdrop { background: rgb(19 47 55 / 45%) }
+ol { padding-left: 20px }
+li { margin-bottom: 12px }
+@media (max-width: 900px) {
+  main.wrap { max-width: 560px; grid-template-columns: 100%; grid-template-areas: "intro" "board" "controls" "list"; gap: 20px; padding-top: 24px }
+  h1 { font-size: 38px }
+  #list { grid-template-columns: repeat(4, 1fr) }
+  .course { display: none }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px) }
+  .bar { height: 64px; gap: 8px }
+  .bar button { width: 42px; padding: 0 }
+  .bar button span { display: none }
+  h1 { font-size: 34px }
+  .intro p { font-size: 14px }
+  .frame { grid-template-columns: 18px 1fr; grid-template-rows: auto 18px; padding: 8px 8px 0 0; border-radius: 12px }
+  #ranks, #files { font-size: 11px }
+  .legend { gap: 8px; flex-wrap: wrap; font-size: 12px }
+  .legend span { gap: 4px }
+  .player { padding: 12px }
+  .buttons { gap: 4px }
+  #prev, #forward, #reset { width: 36px }
+  #play { padding: 0 4px; gap: 4px }
+  #speed { padding: 0 4px }
+  #start { width: 80px }
+  #list { gap: 4px }
+  #list button { padding: 0; gap: 4px }
+}

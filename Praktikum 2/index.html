@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knight’s Tour · Praktikum 2 Teori Graf</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="tour.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="knight" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M8 32c1-6 6-8 10-12l1-5-5 5-6 2-4-5L15 6l-1-5 7 4C32 6 35 17 33 32Z"/>
+      <path d="M8 36h26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22 9q9 5 7 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="14" cy="12" r="1.7" fill="var(--ink)"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-6q2-2 4-2h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="rewind" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><svg aria-hidden="true"><use href="#knight"/></svg>Jejak Kuda</div>
+      <span class="course">Teori Graf &nbsp; / &nbsp; Praktikum 2</span>
+      <button id="help" aria-label="Panduan" title="Panduan"><svg><use href="#book"/></svg><span>Panduan</span></button>
+      <button id="download" aria-label="Unduh rute" title="Unduh rute"><svg><use href="#save"/></svg><span>Unduh rute</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Knight’s <em>Tour</em></h1>
+      <p>Kunjungi 64 petak tepat satu kali dengan gerak kuda. Pilih petak awal di papan untuk melihat rutenya.</p>
+    </div>
+    <section class="visual" aria-label="Papan catur dan rute">
+      <div class="frame">
+        <div id="ranks" aria-hidden="true"></div>
+        <div class="board">
+          <div id="squares" role="group" aria-label="Pilih petak awal dengan tombol panah lalu Enter"></div>
+          <svg id="route" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        </div>
+        <div id="files" aria-hidden="true"></div>
+      </div>
+      <div class="legend">
+        <span class="start">Awal</span><span class="now">Kuda</span>
+        <span id="closure" hidden>Kembali</span>
+        <strong id="valid" role="status"></strong>
+      </div>
+    </section>
+    <section class="controls" aria-label="Pengaturan tur">
+      <fieldset>
+        <legend>Jenis tur</legend>
+        <div class="modes">
+          <label><input type="radio" name="mode" value="open" checked><span>Open tour</span></label>
+          <label><input type="radio" name="mode" value="closed"><span>Closed tour</span></label>
+        </div>
+        <p id="description"></p>
+      </fieldset>
+      <div class="selection">
+        <label for="start">Petak awal</label>
+        <select id="start"></select>
+        <button id="random"><svg><use href="#shuffle"/></svg>Acak</button>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="lines" checked> Garis rute</label>
+        <label><input type="checkbox" id="numbers"> Nomor urut</label>
+      </div>
+      <div class="player">
+        <div class="progress">
+          <label for="step">Kunjungan <span id="count"></span></label>
+          <span id="move"></span>
+        </div>
+        <input type="range" id="step" min="1" max="64" value="64">
+        <div class="buttons">
+          <button id="reset" aria-label="Ke awal" title="Ke awal"><svg><use href="#rewind"/></svg></button>
+          <button id="prev" aria-label="Mundur" title="Mundur"><svg><use href="#next"/></svg></button>
+          <button id="play"><svg><use href="#play-icon"/></svg><span>Putar</span></button>
+          <button id="forward" aria-label="Maju" title="Maju"><svg><use href="#next"/></svg></button>
+          <select id="speed" aria-label="Kecepatan putar" title="Kecepatan putar">
+            <option value="0.5">0,5×</option><option value="1" selected>1×</option>
+            <option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </div>
+      </div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <details>
+      <summary>Urutan 64 petak <span id="endpoints"></span></summary>
+      <p>Pilih koordinat untuk menampilkan rute sampai kunjungan tersebut.</p>
+      <div id="list"></div>
+    </details>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">Panduan Knight’s Tour</h2>
+    <ol>
+      <li>Pilih petak di papan atau lewat menu <b>Petak awal</b>. Dengan keyboard, arahkan fokus ke papan, gunakan tombol panah, lalu tekan Enter.</li>
+      <li>Kuda melompat dua petak pada satu sumbu dan satu petak pada sumbu lain. Setiap petak harus dikunjungi tepat satu kali.</li>
+      <li>Pada <b>Open tour</b>, kuda tidak bisa langsung kembali ke awal. Pada <b>Closed tour</b>, garis putus-putus di akhir menunjukkan satu lompatan kembali yang mungkin.</li>
+      <li>Tekan <b>Putar</b> untuk mengikuti perjalanan, atau geser pengatur kunjungan. Aktifkan <b>Nomor urut</b> untuk membaca urutan pada papan.</li>
+      <li><b>Unduh rute</b> menyimpan seluruh 64 koordinat dan matriks kunjungan dalam berkas teks, termasuk saat tayangan dijeda.</li>
+    </ol>
+    <form method="dialog"><button>Tutup</button></form>
+  </dialog>
+</body>
+</html>

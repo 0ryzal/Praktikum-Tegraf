@@ -1,0 +1,132 @@
+:root {
+  --paper: #fff;
+  --ground: #f5f8fa;
+  --ink: #142b39;
+  --muted: #506473;
+  --accent: #007566;
+  --tint: #e2f6f1;
+  --outline: #748592;
+  --line: #dce5e8;
+  --radius: 10px;
+  --gutter: 24px;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p, h1, h2 { margin: 0 }
+.wrap { width: min(1080px, 100% - 32px); margin: auto }
+header { background: var(--paper); border-bottom: 1px solid var(--line) }
+header .wrap, .brand, .row, .fields, .steps, .switch, .summary, .legend, .legend span {
+  display: flex; align-items: center; gap: 8px;
+}
+header .wrap { height: 68px; gap: 20px }
+.brand, h2, label[for=numbers] { font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -.02em }
+.brand { font-size: 21px }
+.brand svg { width: 36px; color: var(--accent) }
+.course { color: var(--muted); font-size: 14px; padding-left: 20px; border-left: 1px solid var(--line) }
+.icons { display: none }
+button, input, select { font: inherit; color: inherit; min-width: 0 }
+button, select, input[type=range] { cursor: pointer }
+button, select, input[type=text] {
+  border-radius: var(--radius); border: 1px solid var(--outline);
+  background: var(--paper); padding: 0 16px; min-height: 46px;
+}
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 38px; font-size: 14px; font-weight: 600; padding: 0 12px;
+  border-color: transparent; background: transparent; color: var(--accent);
+}
+button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+button:hover:enabled { background: var(--tint); color: var(--ink) }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid #174cb2; outline-offset: 2px }
+.primary { color: white; background: var(--accent); min-height: 46px; padding: 0 24px; font-size: 16px }
+.primary:hover:enabled { color: white; background: var(--ink) }
+#help, #save, .steps button { margin-left: auto; border-color: var(--outline); color: var(--ink); background: var(--paper) }
+main.wrap { padding-block: 32px 40px }
+h1 { font-size: 36px; letter-spacing: -.035em; line-height: 1.16 }
+.intro { margin: 8px 0 24px; color: var(--muted) }
+.panel, dialog { background: var(--paper); border-radius: 18px; border: 1px solid var(--line) }
+#form, .view { padding: 16px var(--gutter) 20px }
+.row > :first-child { margin-right: auto }
+#form .row button { padding-inline: 8px }
+.fields { margin-top: 8px; gap: 12px }
+#numbers { flex: 1; font-size: 18px; word-spacing: 4px }
+#rule { font-weight: 500 }
+#hint, #swipe, #positions, #tableView p, .legend, #stepText, #notice, #error {
+  color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 8px;
+}
+#notice:empty, #error:empty { margin: 0 }
+#error { color: #a82323 }
+#results { margin-top: 20px; overflow: hidden }
+.summary { background: var(--tint); padding: 20px var(--gutter); gap: 24px }
+.length { display: grid; justify-items: center; flex-shrink: 0 }
+#count { color: var(--accent); font-size: 40px; font-weight: 750; line-height: 1.1 }
+#total { font-size: 14px; color: var(--muted) }
+.answer { max-height: 160px; overflow: auto; min-width: 0; padding-left: 24px; border-left: 1px solid var(--outline) }
+.answer h2 { color: var(--accent); font-size: 14px; letter-spacing: 0 }
+#sequence { margin-top: 4px; font-size: 21px; font-weight: 650; overflow-wrap: anywhere }
+#sequence span { color: var(--accent); font-weight: 400 }
+#positions { margin-top: 4px }
+#save { flex-shrink: 0 }
+.switch { padding: 4px; background: var(--ground); border-radius: var(--radius); gap: 4px }
+.switch button { min-height: 32px; gap: 4px; border-radius: 8px; color: var(--muted) }
+.switch [aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--paper) }
+.legend { gap: 16px; flex-wrap: wrap; margin: 4px 0 12px }
+.legend span::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--outline); border-radius: 50%; background: var(--ground) }
+.legend span:first-child::before { background: var(--accent); border-color: var(--accent) }
+#future::before { border-style: dashed }
+.scroll { overflow: auto; border-radius: var(--radius); border: 1px solid var(--line) }
+#diagram { background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 16px 16px }
+#diagram svg { display: block; width: 100%; height: 252px; font-size: 16px; font-weight: 600; fill: var(--ink); text-anchor: middle }
+#diagram .pos { font-size: 12px; fill: var(--muted); font-weight: 500 }
+#diagram .node { fill: var(--ground); stroke: var(--outline); stroke-width: 2 }
+#diagram .selected { fill: var(--accent); stroke: var(--accent) }
+#diagram .pending { stroke-dasharray: 4 4; fill: var(--paper) }
+#diagram .selected + text { fill: var(--paper) }
+#diagram polyline { fill: none; stroke: var(--accent); stroke-width: 4 }
+#diagram line { stroke: var(--line); stroke-dasharray: 4 4 }
+#tableView .scroll { max-height: 264px; margin-top: 12px }
+table { border-collapse: collapse; width: 100%; text-align: center; font-size: 14px }
+td, th { padding: 8px; border-bottom: 1px solid var(--line) }
+th { position: sticky; top: 0; background: var(--ground) }
+tr.selected { background: var(--tint); color: var(--accent); font-weight: 700 }
+.steps { margin-top: 16px }
+.steps button { margin: 0; padding: 0; width: 38px }
+#prev svg { transform: rotate(180deg) }
+#stepText { margin: 0 8px; font-weight: 600 }
+#step { flex: 1; margin: 0; accent-color: var(--accent); min-height: 32px }
+dialog { width: min(540px, 100% - 32px); padding: 24px; color: inherit }
+dialog::backdrop { background: rgb(20 43 57 / 45%) }
+ol { padding-left: 20px }
+li { margin-bottom: 12px }
+@media (max-width: 740px) {
+  :root { --gutter: 16px }
+  main.wrap { padding-top: 24px }
+  h1 { font-size: 28px }
+  .intro { font-size: 15px; margin-bottom: 16px }
+  .fields, .steps { flex-wrap: wrap; gap: 8px }
+  #numbers, #step { flex: 1 0 100% }
+  #rule { flex: 1; padding-inline: 8px }
+  .fields .primary { padding-inline: 16px }
+  .summary { gap: 16px }
+  .answer { padding-left: 16px }
+  .legend { font-size: 12px; margin-top: 12px; gap: 8px }
+}
+@media (max-width: 540px) {
+  .course, #save span, .switch svg { display: none }
+  .summary { flex-wrap: wrap; gap: 12px }
+  .length { display: flex; align-items: center; gap: 8px }
+  .answer { order: 1; width: 100%; padding: 0; border: 0 }
+  #count { font-size: 32px }
+  #form .row { flex-wrap: wrap; gap: 4px }
+  #form .row button, .switch button { padding-inline: 4px; font-size: 13px }
+  label[for=numbers] { font-size: 16px }
+  #hint { font-size: 13px }
+  #sequence { font-size: 18px }
+  #save { padding: 0 8px }
+  #help { padding-inline: 8px }
+}
